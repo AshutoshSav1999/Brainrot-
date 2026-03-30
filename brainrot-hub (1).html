@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brainrot Hub 🧠⚡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --neon-blue: #00f0ff;
+    --neon-purple: #bf5fff;
+    --neon-pink: #ff2d78;
+    --neon-green: #00ff88;
+    --neon-yellow: #ffe600;
+    --bg-dark: #0a0a1a;
+    --bg-card: #12122a;
+    --bg-card2: #1a1a35;
+    --text-main: #f0f0ff;
+    --text-muted: #8888bb;
+    --border: rgba(100,100,200,0.18);
+    --shadow-blue: 0 0 24px rgba(0,240,255,0.3);
+    --shadow-pink: 0 0 24px rgba(255,45,120,0.3);
+    --shadow-purple: 0 0 24px rgba(191,95,255,0.3);
+    --radius: 18px;
+    --transition: 0.32s cubic-bezier(.4,0,.2,1);
+  }
+  [data-theme="light"] {
+    --bg-dark: #f0f0ff;
+    --bg-card: #ffffff;
+    --bg-card2: #e8e8ff;
+    --text-main: #0a0a2a;
+    --text-muted: #5555aa;
+    --border: rgba(100,100,200,0.15);
+    --shadow-blue: 0 0 18px rgba(0,180,255,0.18);
+    --shadow-pink: 0 0 18px rgba(255,45,120,0.15);
+    --shadow-purple: 0 0 18px rgba(150,50,220,0.15);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background var(--transition), color var(--transition);
+  }
+
+  /* ── ANIMATED BACKGROUND ── */
+  .bg-canvas {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: var(--bg-dark);
+    overflow: hidden;
+  }
+  .bg-canvas::before {
+    content: '';
+    position: absolute; inset: -50%;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 30%, rgba(0,240,255,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 60% at 80% 70%, rgba(191,95,255,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 30% at 60% 20%, rgba(255,45,120,0.06) 0%, transparent 50%);
+    animation: bgShift 12s ease-in-out infinite alternate;
+  }
+  @keyframes bgShift {
+    0% { transform: translate(0,0) rotate(0deg); }
+    100% { transform: translate(2%, 3%) rotate(2deg); }
+  }
+  .particle { position: absolute; border-radius: 50%; opacity: 0.35; animation: floatP linear infinite; }
+  @keyframes floatP {
+    0% { transform: translateY(110vh) scale(0.5); opacity:0; }
+    10% { opacity: 0.4; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) scale(1.2); opacity:0; }
+  }
+
+  /* ── LAYOUT ── */
+  .wrapper { position: relative; z-index: 1; }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+    background: rgba(10,10,26,0.82);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    transition: background var(--transition);
+  }
+  [data-theme="light"] nav { background: rgba(240,240,255,0.85); }
+  .nav-logo {
+    font-family: 'Boogaloo', cursive;
+    font-size: 1.7rem;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    letter-spacing: 1px;
+  }
+  .nav-links { display: flex; gap: 0.3rem; align-items: center; }
+  .nav-links a {
+    padding: 6px 14px; border-radius: 8px;
+    font-weight: 700; font-size: 0.85rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color var(--transition), background var(--transition);
+    letter-spacing: 0.3px;
+  }
+  .nav-links a:hover { color: var(--neon-blue); background: rgba(0,240,255,0.08); }
+  .theme-btn {
+    background: var(--bg-card2); border: 1px solid var(--border);
+    border-radius: 50%; width: 38px; height: 38px;
+    cursor: pointer; font-size: 1.1rem;
+    display: grid; place-items: center;
+    transition: transform var(--transition), box-shadow var(--transition);
+    color: var(--text-main);
+  }
+  .theme-btn:hover { transform: rotate(20deg); box-shadow: var(--shadow-blue); }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 22px; height: 2.5px; background: var(--neon-purple); border-radius: 2px; transition: var(--transition); }
+
+  /* ── SECTION BASE ── */
+  section { padding: 80px 2rem; max-width: 1200px; margin: 0 auto; }
+  .section-title {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 0.5rem;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-sub { color: var(--text-muted); margin-bottom: 2.5rem; font-size: 1rem; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: calc(100vh - 64px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 80px 2rem 60px;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,240,255,0.1); border: 1px solid rgba(0,240,255,0.3);
+    border-radius: 99px; padding: 6px 18px; font-size: 0.85rem;
+    font-weight: 700; color: var(--neon-blue);
+    margin-bottom: 1.5rem; letter-spacing: 1px;
+    animation: pulse 2.5s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(0,240,255,0.3)} 50%{box-shadow:0 0 0 8px rgba(0,240,255,0);} }
+  .hero h1 {
+    font-family: 'Boogaloo', cursive;
+    font-size: clamp(3rem, 9vw, 6.5rem);
+    line-height: 1.0;
+    background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 50%, var(--neon-pink) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    margin-bottom: 1.2rem;
+    animation: titleGlow 3s ease-in-out infinite alternate;
+  }
+  @keyframes titleGlow {
+    from { filter: drop-shadow(0 0 12px rgba(0,240,255,0.5)); }
+    to { filter: drop-shadow(0 0 28px rgba(255,45,120,0.5)); }
+  }
+  .hero p { font-size: clamp(1rem, 2.5vw, 1.3rem); color: var(--text-muted); max-width: 560px; margin: 0 auto 2.5rem; line-height: 1.7; }
+  .hero-btns { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-bottom: 3.5rem; }
+  .btn {
+    padding: 13px 28px; border-radius: 12px; border: none;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.95rem;
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+    transition: transform var(--transition), box-shadow var(--transition);
+    position: relative; overflow: hidden;
+    letter-spacing: 0.3px;
+  }
+  .btn::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(255,255,255,0.12);
+    opacity: 0; transition: opacity var(--transition);
+  }
+  .btn:hover::after { opacity: 1; }
+  .btn:hover { transform: translateY(-3px); }
+  .btn-blue {
+    background: linear-gradient(135deg, #00b4d8, #00f0ff);
+    color: #001830; box-shadow: 0 4px 20px rgba(0,240,255,0.4);
+  }
+  .btn-blue:hover { box-shadow: 0 8px 30px rgba(0,240,255,0.6); }
+  .btn-purple {
+    background: linear-gradient(135deg, #7b2ff7, #bf5fff);
+    color: #fff; box-shadow: 0 4px 20px rgba(191,95,255,0.4);
+  }
+  .btn-purple:hover { box-shadow: 0 8px 30px rgba(191,95,255,0.6); }
+  .btn-pink {
+    background: linear-gradient(135deg, #d4006a, #ff2d78);
+    color: #fff; box-shadow: 0 4px 20px rgba(255,45,120,0.4);
+  }
+  .btn-pink:hover { box-shadow: 0 8px 30px rgba(255,45,120,0.6); }
+  .btn-outline {
+    background: transparent; border: 2px solid var(--neon-purple);
+    color: var(--neon-purple);
+  }
+  .btn-outline:hover { background: rgba(191,95,255,0.1); box-shadow: var(--shadow-purple); }
+
+  /* ── HERO EMOJIS ── */
+  .hero-emojis {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    font-size: 2.8rem; margin-bottom: 1rem;
+  }
+  .emoji-float { display: inline-block; animation: emojiFloat 3s ease-in-out infinite; }
+  .emoji-float:nth-child(2) { animation-delay: 0.4s; }
+  .emoji-float:nth-child(3) { animation-delay: 0.8s; }
+  .emoji-float:nth-child(4) { animation-delay: 1.2s; }
+  .emoji-float:nth-child(5) { animation-delay: 1.6s; }
+  @keyframes emojiFloat { 0%,100%{transform:translateY(0) rotate(-5deg);} 50%{transform:translateY(-14px) rotate(5deg);} }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center; margin-top: 2rem;
+  }
+  .stat-chip {
+    background: var(--bg-card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 22px;
+    text-align: center;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .stat-chip:hover { transform: translateY(-4px); box-shadow: var(--shadow-purple); }
+  .stat-chip .num { font-family: 'Boogaloo', cursive; font-size: 1.8rem; color: var(--neon-blue); }
+  .stat-chip .lbl { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── CARD GRID ── */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .card-grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    position: relative; overflow: hidden;
+    cursor: pointer;
+  }
+  .card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform var(--transition);
+  }
+  .card:hover { transform: translateY(-6px); }
+  .card:hover::before { transform: scaleX(1); }
+  .card.blue:hover { box-shadow: var(--shadow-blue); border-color: rgba(0,240,255,0.3); }
+  .card.purple:hover { box-shadow: var(--shadow-purple); border-color: rgba(191,95,255,0.3); }
+  .card.pink:hover { box-shadow: var(--shadow-pink); border-color: rgba(255,45,120,0.3); }
+  .card.green:hover { box-shadow: 0 0 24px rgba(0,255,136,0.3); border-color: rgba(0,255,136,0.3); }
+  .card-icon { font-size: 2.4rem; margin-bottom: 0.8rem; display: block; }
+  .card h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.4rem; }
+  .card p { color: var(--text-muted); font-size: 0.88rem; line-height: 1.6; }
+  .card-tag {
+    display: inline-block; margin-top: 0.9rem;
+    padding: 3px 10px; border-radius: 6px; font-size: 0.74rem;
+    font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase;
+  }
+  .tag-blue { background: rgba(0,240,255,0.12); color: var(--neon-blue); }
+  .tag-purple { background: rgba(191,95,255,0.12); color: var(--neon-purple); }
+  .tag-pink { background: rgba(255,45,120,0.12); color: var(--neon-pink); }
+  .tag-green { background: rgba(0,255,136,0.12); color: var(--neon-green); }
+  .tag-yellow { background: rgba(255,230,0,0.12); color: var(--neon-yellow); }
+
+  /* ── QUIZ ZONE ── */
+  .quiz-section { background: linear-gradient(135deg, rgba(0,240,255,0.04), rgba(191,95,255,0.04)); border-radius: 28px; padding: 60px 2rem; }
+  .quiz-cats { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem; }
+  .cat-pill {
+    padding: 8px 20px; border-radius: 99px; border: 2px solid var(--border);
+    font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    background: var(--bg-card); color: var(--text-muted);
+    transition: var(--transition);
+  }
+  .cat-pill:hover, .cat-pill.active {
+    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+    color: #fff; border-color: transparent;
+    box-shadow: var(--shadow-blue);
+    transform: translateY(-2px);
+  }
+  .quiz-panel {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 2rem; max-width: 680px; margin: 0 auto;
+  }
+  .quiz-q-meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.2rem; }
+  .quiz-timer {
+    background: rgba(255,45,120,0.12); border: 1px solid rgba(255,45,120,0.3);
+    border-radius: 8px; padding: 6px 16px; font-family: 'Space Mono', monospace;
+    font-size: 1.1rem; font-weight: 700; color: var(--neon-pink);
+    animation: timerPulse 1s ease-in-out infinite;
+  }
+  @keyframes timerPulse { 0%,100%{opacity:1;} 50%{opacity:0.65;} }
+  .quiz-pts { color: var(--neon-yellow); font-weight: 800; font-size: 0.9rem; }
+  .quiz-q { font-size: 1.15rem; font-weight: 700; margin-bottom: 1.5rem; line-height: 1.5; }
+  .quiz-opts { display: grid; gap: 0.75rem; }
+  .quiz-opt {
+    background: var(--bg-card2); border: 2px solid var(--border);
+    border-radius: 12px; padding: 12px 18px;
+    cursor: pointer; font-weight: 700; font-size: 0.92rem;
+    transition: var(--transition); display: flex; align-items: center; gap: 10px;
+    color: var(--text-main);
+  }
+  .quiz-opt:hover { border-color: var(--neon-blue); background: rgba(0,240,255,0.07); transform: translateX(4px); }
+  .quiz-opt.correct { border-color: var(--neon-green); background: rgba(0,255,136,0.1); color: var(--neon-green); }
+  .quiz-opt.wrong { border-color: var(--neon-pink); background: rgba(255,45,120,0.1); color: var(--neon-pink); }
+  .opt-letter {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(191,95,255,0.15); color: var(--neon-purple);
+    font-family: 'Space Mono', monospace; font-size: 0.8rem; font-weight: 700;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .progress-bar-wrap { background: var(--bg-card2); border-radius: 99px; height: 6px; margin-bottom: 1rem; overflow: hidden; }
+  .progress-bar { height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); width: 40%; transition: width 1s ease; }
+
+  /* ── LEADERBOARD ── */
+  .leaderboard { margin-top: 2rem; }
+  .lb-row {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px 16px; margin-bottom: 0.6rem;
+    transition: var(--transition);
+  }
+  .lb-row:hover { transform: translateX(4px); border-color: rgba(191,95,255,0.3); }
+  .lb-rank { font-family: 'Space Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); min-width: 28px; }
+  .lb-rank.gold { color: #ffd700; } .lb-rank.silver { color: #c0c0c0; } .lb-rank.bronze { color: #cd7f32; }
+  .lb-avatar { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple)); display: grid; place-items: center; font-size: 1rem; }
+  .lb-name { flex: 1; font-weight: 700; font-size: 0.9rem; }
+  .lb-pts { font-family: 'Space Mono', monospace; font-size: 0.85rem; color: var(--neon-yellow); font-weight: 700; }
+  .lb-badge { font-size: 0.85rem; }
+
+  /* ── BRAIN BREAK ── */
+  .game-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem; text-align: center;
+    transition: var(--transition); cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .game-card:hover { transform: translateY(-6px); }
+  .game-card .game-icon { font-size: 3rem; margin-bottom: 0.8rem; display: block; animation: spin 8s linear infinite; }
+  @keyframes spin { 0%,100%{transform:rotate(-5deg) scale(1);} 50%{transform:rotate(5deg) scale(1.1);} }
+  .game-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 0.4rem; }
+  .game-card p { font-size: 0.83rem; color: var(--text-muted); }
+
+  /* ── MEMORY GAME ── */
+  .memory-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; max-width: 360px; margin: 1.5rem auto 0; }
+  .mem-card {
+    aspect-ratio: 1; border-radius: 10px; background: var(--bg-card2);
+    border: 2px solid var(--border); cursor: pointer;
+    display: grid; place-items: center; font-size: 1.6rem;
+    transition: transform 0.4s, border-color var(--transition);
+    position: relative; overflow: hidden;
+    user-select: none;
+  }
+  .mem-card:hover { border-color: var(--neon-blue); transform: scale(1.06); }
+  .mem-card.flipped { border-color: var(--neon-purple); transform: rotateY(0); }
+  .mem-card.matched { border-color: var(--neon-green); background: rgba(0,255,136,0.08); }
+  .mem-card .front { display: none; }
+  .mem-card.flipped .front, .mem-card.matched .front { display: flex; align-items: center; justify-content: center; }
+  .mem-card .back { font-size: 1.4rem; color: var(--text-muted); }
+  .mem-card.flipped .back, .mem-card.matched .back { display: none; }
+
+  /* ── STUDY CHALLENGE ── */
+  .streak-panel {
+    background: linear-gradient(135deg, rgba(255,45,120,0.1), rgba(191,95,255,0.1));
+    border: 1px solid rgba(255,45,120,0.25);
+    border-radius: var(--radius); padding: 2rem; margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+  }
+  .streak-num { font-family: 'Boogaloo', cursive; font-size: 5rem; color: var(--neon-pink); line-height: 1; }
+  .streak-info h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.3rem; }
+  .streak-info p { color: var(--text-muted); font-size: 0.9rem; }
+  .days-bar { display: flex; gap: 8px; margin-top: 1rem; flex-wrap: wrap; }
+  .day-dot {
+    width: 36px; height: 36px; border-radius: 10px;
+    border: 2px solid var(--border); display: grid; place-items: center;
+    font-size: 0.7rem; font-weight: 700; color: var(--text-muted);
+    transition: var(--transition);
+  }
+  .day-dot.done { background: var(--neon-green); border-color: var(--neon-green); color: #001a0a; }
+  .day-dot.today { background: rgba(0,240,255,0.15); border-color: var(--neon-blue); color: var(--neon-blue); }
+
+  /* ── BADGES ── */
+  .badges-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+  .badge-chip {
+    background: var(--bg-card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 16px;
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 700; font-size: 0.85rem;
+    transition: var(--transition);
+  }
+  .badge-chip:hover { transform: scale(1.06); box-shadow: var(--shadow-purple); }
+  .badge-chip.earned { border-color: rgba(255,230,0,0.4); background: rgba(255,230,0,0.07); }
+  .badge-chip span:first-child { font-size: 1.3rem; }
+
+  /* ── MEME CORNER ── */
+  .meme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
+  .meme-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); overflow: hidden;
+    transition: var(--transition); cursor: pointer;
+  }
+  .meme-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-purple); }
+  .meme-img {
+    width: 100%; height: 180px;
+    display: grid; place-items: center; font-size: 5rem;
+    background: linear-gradient(135deg, rgba(0,240,255,0.08), rgba(191,95,255,0.08));
+    position: relative; overflow: hidden;
+  }
+  .meme-img::after {
+    content: attr(data-text);
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: rgba(0,0,0,0.7); color: #fff;
+    font-family: Impact, 'Arial Black', sans-serif;
+    font-size: 1rem; letter-spacing: 1px; text-transform: uppercase;
+    padding: 6px 10px; text-align: center;
+  }
+  .meme-body { padding: 1rem; }
+  .meme-body h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.4rem; }
+  .meme-body p { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
+  .meme-footer { display: flex; gap: 0.5rem; padding: 0 1rem 1rem; }
+  .react-btn {
+    background: var(--bg-card2); border: 1px solid var(--border);
+    border-radius: 8px; padding: 5px 12px; cursor: pointer;
+    font-size: 0.82rem; font-weight: 700; color: var(--text-main);
+    transition: var(--transition); display: flex; align-items: center; gap: 4px;
+  }
+  .react-btn:hover { border-color: var(--neon-pink); color: var(--neon-pink); transform: scale(1.08); }
+
+  /* ── ELM PANEL ── */
+  .elm-panel {
+    background: linear-gradient(135deg, rgba(191,95,255,0.08), rgba(0,240,255,0.05));
+    border: 1px solid rgba(191,95,255,0.25); border-radius: var(--radius);
+    padding: 1.5rem; margin-top: 1.5rem;
+  }
+  .elm-panel h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 0.8rem; display: flex; align-items: center; gap: 8px; }
+  .elm-topics { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
+  .elm-topic {
+    background: rgba(191,95,255,0.1); border: 1px solid rgba(191,95,255,0.25);
+    border-radius: 8px; padding: 6px 14px; cursor: pointer;
+    font-size: 0.85rem; font-weight: 700; color: var(--neon-purple);
+    transition: var(--transition);
+  }
+  .elm-topic:hover { background: rgba(191,95,255,0.2); transform: scale(1.05); }
+  .elm-result {
+    background: var(--bg-card); border-radius: 12px; padding: 1rem;
+    font-size: 0.9rem; line-height: 1.6; color: var(--text-main);
+    border: 1px solid var(--border);
+  }
+
+  /* ── GROUP ACTIVITY ── */
+  .team-battle {
+    background: linear-gradient(135deg, rgba(255,45,120,0.07), rgba(0,240,255,0.07));
+    border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem;
+    display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: center;
+    margin-bottom: 1.5rem;
+  }
+  .team { text-align: center; }
+  .team-emoji { font-size: 2.5rem; margin-bottom: 0.4rem; }
+  .team-name { font-weight: 800; font-size: 0.95rem; }
+  .team-score-num { font-family: 'Boogaloo', cursive; font-size: 2.2rem; }
+  .vs-badge {
+    background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+    border-radius: 10px; padding: 8px 14px;
+    font-family: 'Boogaloo', cursive; font-size: 1.4rem; color: #fff;
+    text-align: center;
+  }
+  .forum-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 0.7rem;
+    transition: var(--transition); cursor: pointer;
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+  .forum-card:hover { transform: translateX(4px); border-color: rgba(0,240,255,0.3); }
+  .forum-avatar {
+    width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--neon-purple), var(--neon-pink));
+    display: grid; place-items: center; font-size: 1.1rem;
+  }
+  .forum-meta { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem; }
+  .forum-topic { font-weight: 700; font-size: 0.92rem; margin-bottom: 0.2rem; }
+  .forum-replies { margin-left: auto; font-size: 0.8rem; color: var(--neon-blue); font-weight: 700; text-align: right; }
+
+  /* ── DASHBOARD ── */
+  .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  @media (max-width: 700px) { .dashboard-grid { grid-template-columns: 1fr; } }
+  .dash-card {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.5rem;
+    transition: var(--transition);
+  }
+  .dash-card:hover { box-shadow: var(--shadow-blue); transform: translateY(-3px); }
+  .dash-card h3 { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; }
+  .dash-stat { font-family: 'Boogaloo', cursive; font-size: 3rem; color: var(--neon-blue); line-height: 1; }
+  .dash-stat-sub { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem; }
+  .mini-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 0.7rem; }
+  .mini-progress .label { font-size: 0.8rem; min-width: 80px; font-weight: 700; }
+  .mini-bar-wrap { flex: 1; background: var(--bg-card2); border-radius: 99px; height: 7px; overflow: hidden; }
+  .mini-bar { height: 100%; border-radius: 99px; }
+  .mini-val { font-family: 'Space Mono', monospace; font-size: 0.75rem; color: var(--text-muted); min-width: 34px; text-align: right; }
+  .quote-box {
+    background: linear-gradient(135deg, rgba(191,95,255,0.1), rgba(0,240,255,0.07));
+    border: 1px solid rgba(191,95,255,0.2); border-radius: 12px; padding: 1.2rem;
+    font-style: italic; font-size: 0.95rem; line-height: 1.6; position: relative;
+  }
+  .quote-box::before { content: '"'; font-family: 'Boogaloo', cursive; font-size: 4rem; color: var(--neon-purple); opacity: 0.3; position: absolute; top: -8px; left: 12px; }
+  .quote-author { margin-top: 0.6rem; font-size: 0.8rem; color: var(--neon-purple); font-weight: 700; font-style: normal; }
+
+  /* ── NOTIFICATION TOAST ── */
+  .toast {
+    position: fixed; bottom: 24px; right: 24px; z-index: 999;
+    background: var(--bg-card2); border: 1px solid rgba(0,255,136,0.4);
+    border-radius: 14px; padding: 14px 20px;
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; font-size: 0.9rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    transform: translateX(120%);
+    transition: transform 0.4s cubic-bezier(.4,0,.2,1);
+    max-width: 300px;
+    color: var(--neon-green);
+  }
+  .toast.show { transform: translateX(0); }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center; padding: 2.5rem; color: var(--text-muted); font-size: 0.85rem;
+    border-top: 1px solid var(--border); position: relative; z-index: 1;
+  }
+  footer span { color: var(--neon-purple); font-weight: 700; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--bg-dark); padding: 1rem; border-bottom: 1px solid var(--border); }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 10px 16px; border-radius: 10px; }
+    .hamburger { display: flex; }
+    .team-battle { grid-template-columns: 1fr; text-align: center; }
+    .vs-badge { width: fit-content; margin: 0 auto; }
+    .hero h1 { font-size: clamp(2.5rem, 12vw, 4rem); }
+    .streak-panel { flex-direction: column; }
+    .quiz-panel { padding: 1.2rem; }
+    .memory-grid { max-width: 100%; }
+    .dashboard-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 540px) {
+    section { padding: 50px 1rem; }
+    .card-grid, .card-grid-3 { grid-template-columns: 1fr; }
+    .meme-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── MISC ── */
+  .glow-text-blue { color: var(--neon-blue); text-shadow: 0 0 16px rgba(0,240,255,0.5); }
+  .glow-text-purple { color: var(--neon-purple); text-shadow: 0 0 16px rgba(191,95,255,0.5); }
+  .glow-text-pink { color: var(--neon-pink); text-shadow: 0 0 16px rgba(255,45,120,0.5); }
+  .divider { width: 60px; height: 4px; border-radius: 2px; margin: 1rem 0 2rem; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ══════════════════════════════════════════
+     ── PAGE NAVIGATION SYSTEM ──
+  ══════════════════════════════════════════ */
+
+  /* Page sections hidden by default, shown via JS */
+  .page-section { display: none; animation: pageFadeIn 0.45s cubic-bezier(.4,0,.2,1); }
+  .page-section.active { display: block; }
+  @keyframes pageFadeIn {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── BOTTOM TAB BAR (mobile-first page nav) ── */
+  .page-tabbar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+    display: flex; align-items: stretch;
+    background: rgba(10,10,26,0.96);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(100,100,200,0.22);
+    height: 62px;
+    padding: 0 4px;
+    box-shadow: 0 -8px 32px rgba(0,0,0,0.5);
+  }
+  [data-theme="light"] .page-tabbar {
+    background: rgba(240,240,255,0.96);
+    box-shadow: 0 -4px 24px rgba(100,80,200,0.12);
+  }
+  .tab-btn {
+    flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3px; border: none; background: transparent; cursor: pointer;
+    padding: 6px 2px; border-radius: 12px; margin: 6px 2px;
+    color: var(--text-muted); font-family: 'Nunito', sans-serif;
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.4px;
+    transition: all 0.28s cubic-bezier(.4,0,.2,1);
+    position: relative; text-transform: uppercase;
+  }
+  .tab-btn .tab-icon { font-size: 1.35rem; line-height: 1; transition: transform 0.28s cubic-bezier(.34,1.56,.64,1); }
+  .tab-btn:hover .tab-icon { transform: translateY(-3px) scale(1.15); }
+  .tab-btn.active { color: var(--neon-blue); }
+  .tab-btn.active .tab-icon { transform: translateY(-4px) scale(1.18); filter: drop-shadow(0 0 6px rgba(0,240,255,0.7)); }
+  .tab-btn::after {
+    content: ''; position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%);
+    width: 0; height: 3px; border-radius: 2px;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+    transition: width 0.28s cubic-bezier(.4,0,.2,1);
+  }
+  .tab-btn.active::after { width: 70%; }
+
+  /* Active tab indicator dot */
+  .tab-btn.active .tab-icon::after {
+    content: ''; display: block; width: 5px; height: 5px;
+    border-radius: 50%; background: var(--neon-blue);
+    margin: 2px auto 0; box-shadow: 0 0 6px var(--neon-blue);
+  }
+
+  /* ── TOP PAGE BREADCRUMB / PREV-NEXT NAV ── */
+  .page-nav-strip {
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1200px; margin: 0 auto 0;
+    padding: 12px 2rem 0;
+    position: relative; z-index: 2;
+  }
+  .page-nav-strip .pn-btn {
+    display: flex; align-items: center; gap: 6px;
+    background: var(--bg-card2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 16px;
+    font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 0.82rem;
+    color: var(--text-muted); cursor: pointer;
+    transition: all var(--transition); white-space: nowrap;
+  }
+  .page-nav-strip .pn-btn:hover { color: var(--neon-blue); border-color: rgba(0,240,255,0.4); background: rgba(0,240,255,0.07); transform: translateX(0) scale(1.03); box-shadow: 0 0 12px rgba(0,240,255,0.18); }
+  .page-nav-strip .pn-btn:disabled { opacity: 0.25; cursor: default; pointer-events: none; }
+  .page-nav-strip .pn-btn.prev:hover { transform: translateX(-2px) scale(1.03); }
+  .page-nav-strip .pn-btn.next:hover { transform: translateX(2px) scale(1.03); }
+  .pn-crumb {
+    font-family: 'Boogaloo', cursive; font-size: 1rem;
+    color: var(--text-muted); text-align: center; flex: 1; padding: 0 8px;
+  }
+  .pn-crumb strong { color: var(--neon-purple); }
+  .pn-dots { display: flex; gap: 6px; justify-content: center; align-items: center; }
+  .pn-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--border); border: none; cursor: pointer; padding: 0;
+    transition: all 0.25s; flex-shrink: 0;
+  }
+  .pn-dot.active { width: 22px; border-radius: 4px; background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple)); box-shadow: 0 0 8px rgba(0,240,255,0.4); }
+
+  /* Push content above tab bar */
+  .wrapper { padding-bottom: 80px; }
+
+  /* ── "OPEN IN NEW PAGE" LINK BUTTONS ── */
+  .open-page-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 16px; border-radius: 9px;
+    border: 1.5px solid rgba(0,240,255,0.35);
+    background: rgba(0,240,255,0.07);
+    color: var(--neon-blue); font-weight: 800; font-size: 0.8rem;
+    cursor: pointer; transition: all var(--transition);
+    font-family: 'Nunito', sans-serif; text-decoration: none;
+    letter-spacing: 0.3px;
+  }
+  .open-page-link:hover { background: rgba(0,240,255,0.14); border-color: var(--neon-blue); box-shadow: 0 0 14px rgba(0,240,255,0.25); transform: translateY(-1px); }
+  .open-page-link .link-arrow { font-size: 0.9rem; transition: transform 0.2s; }
+  .open-page-link:hover .link-arrow { transform: translateX(3px); }
+
+  /* Purple variant */
+  .open-page-link.purple {
+    border-color: rgba(191,95,255,0.35); background: rgba(191,95,255,0.07); color: var(--neon-purple);
+  }
+  .open-page-link.purple:hover { background: rgba(191,95,255,0.14); border-color: var(--neon-purple); box-shadow: 0 0 14px rgba(191,95,255,0.25); }
+
+  /* Pink variant */
+  .open-page-link.pink {
+    border-color: rgba(255,45,120,0.35); background: rgba(255,45,120,0.07); color: var(--neon-pink);
+  }
+  .open-page-link.pink:hover { background: rgba(255,45,120,0.14); border-color: var(--neon-pink); box-shadow: 0 0 14px rgba(255,45,120,0.25); }
+
+  /* ── CARD "GO TO PAGE" CHIP ── */
+  .goto-chip {
+    display: inline-flex; align-items: center; gap: 5px;
+    margin-top: 0.8rem; padding: 4px 10px 4px 8px;
+    border-radius: 7px; font-size: 0.74rem; font-weight: 800;
+    cursor: pointer; transition: all var(--transition);
+    border: 1.5px solid transparent;
+    letter-spacing: 0.3px;
+  }
+  .goto-chip.blue { background: rgba(0,240,255,0.1); color: var(--neon-blue); border-color: rgba(0,240,255,0.2); }
+  .goto-chip.purple { background: rgba(191,95,255,0.1); color: var(--neon-purple); border-color: rgba(191,95,255,0.2); }
+  .goto-chip.pink { background: rgba(255,45,120,0.1); color: var(--neon-pink); border-color: rgba(255,45,120,0.2); }
+  .goto-chip.green { background: rgba(0,255,136,0.1); color: var(--neon-green); border-color: rgba(0,255,136,0.2); }
+  .goto-chip:hover { filter: brightness(1.2); transform: translateY(-1px) scale(1.04); }
+
+  /* ── PAGE TRANSITION OVERLAY ── */
+  #pageTransition {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(135deg, rgba(0,240,255,0.15), rgba(191,95,255,0.15));
+    pointer-events: none; opacity: 0;
+    transition: opacity 0.18s;
+  }
+  #pageTransition.flash { opacity: 1; }
+
+  /* ── HERO QUICK-LINKS SECTION ── */
+  .hero-quicklinks {
+    display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center;
+    margin-top: 1.5rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE TRANSITION FLASH -->
+<div id="pageTransition"></div>
+
+<!-- ANIMATED BG -->
+<div class="bg-canvas" id="bgCanvas"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">🎉 +50 XP earned!</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="goToPage(0)" style="cursor:pointer">🧠 Brainrot Hub</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#quiz">Quiz Zone</a>
+    <a href="#brainbreak">Brain Break</a>
+    <a href="#challenge">Challenge</a>
+    <a href="#memes">Memes</a>
+    <a href="#group">Group</a>
+    <a href="#dashboard">Dashboard</a>
+  </div>
+  <div style="display:flex;gap:10px;align-items:center">
+    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌙</button>
+    <div class="hamburger" id="ham" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<div class="wrapper">
+
+<!-- PAGE NAV STRIP (prev/next + dots) -->
+<div class="page-nav-strip" id="pageNavStrip">
+  <button class="pn-btn prev" id="btnPrev" onclick="changePage(-1)" disabled>← Prev</button>
+  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;flex:1">
+    <div class="pn-crumb" id="pnCrumb"><strong>Home</strong></div>
+    <div class="pn-dots" id="pnDots"></div>
+  </div>
+  <button class="pn-btn next" id="btnNext" onclick="changePage(1)">Next →</button>
+</div>
+
+<!-- ═══════════ PAGE 0: HERO ═══════════ -->
+<div class="page-section active" data-page="0" id="pg-home">
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-badge">⚡ NEW: Weekly Challenge Live Now!</div>
+  <div class="hero-emojis">
+    <span class="emoji-float">📚</span>
+    <span class="emoji-float">🎮</span>
+    <span class="emoji-float">🧠</span>
+    <span class="emoji-float">🏆</span>
+    <span class="emoji-float">🔥</span>
+  </div>
+  <h1>Study Smart,<br>Play Hard!</h1>
+  <p>The ultimate student hub where learning meets gaming. Compete, learn, laugh, and level up your brain every single day.</p>
+  <div class="hero-btns">
+    <button class="btn btn-blue" onclick="goToPage(1)">🎯 Start Quiz</button>
+    <button class="btn btn-purple" onclick="goToPage(3)">⚔️ Join Challenge</button>
+    <button class="btn btn-pink" onclick="goToPage(2)">🧩 Explore Activities</button>
+  </div>
+  <div class="hero-quicklinks">
+    <button class="open-page-link" onclick="goToPage(1)">🎯 Quiz Zone <span class="link-arrow">→</span></button>
+    <button class="open-page-link purple" onclick="goToPage(2)">🧩 Brain Break <span class="link-arrow">→</span></button>
+    <button class="open-page-link pink" onclick="goToPage(3)">🔥 Challenge <span class="link-arrow">→</span></button>
+    <button class="open-page-link" onclick="goToPage(4)">😂 Memes <span class="link-arrow">→</span></button>
+    <button class="open-page-link purple" onclick="goToPage(5)">👥 Group <span class="link-arrow">→</span></button>
+    <button class="open-page-link pink" onclick="goToPage(6)">📊 Dashboard <span class="link-arrow">→</span></button>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-chip"><div class="num">24K+</div><div class="lbl">Students</div></div>
+    <div class="stat-chip"><div class="num">1.2M</div><div class="lbl">Quizzes Taken</div></div>
+    <div class="stat-chip"><div class="num">890</div><div class="lbl">Challenges</div></div>
+    <div class="stat-chip"><div class="num">4.9⭐</div><div class="lbl">Rating</div></div>
+  </div>
+</section>
+
+</div><!-- end pg-home -->
+
+<!-- ═══════════ PAGE 1: QUIZ ZONE ═══════════ -->
+<div class="page-section" data-page="1" id="pg-quiz">
+<!-- QUIZ ZONE -->
+<section id="quiz">
+  <div class="section-title">🎯 <span class="glow-text-blue">Quiz Zone</span></div>
+  <p class="section-sub">Test your knowledge across 5 categories. Earn XP and climb the leaderboard!</p>
+  <div class="divider"></div>
+
+  <div class="quiz-section">
+    <div class="quiz-cats">
+      <button class="cat-pill active" onclick="selectCat(this,'science')">🔬 Science</button>
+      <button class="cat-pill" onclick="selectCat(this,'business')">💼 Business</button>
+      <button class="cat-pill" onclick="selectCat(this,'tech')">💻 Technology</button>
+      <button class="cat-pill" onclick="selectCat(this,'sports')">⚽ Sports</button>
+      <button class="cat-pill" onclick="selectCat(this,'fun')">😂 Fun Facts</button>
+    </div>
+
+    <div class="two-col" style="margin-top:1.5rem">
+      <div>
+        <div class="quiz-panel">
+          <div class="progress-bar-wrap"><div class="progress-bar" id="qProgress"></div></div>
+          <div class="quiz-q-meta">
+            <span style="font-size:0.8rem;color:var(--text-muted);font-weight:700">Question <span id="qNum">1</span>/5</span>
+            <span class="quiz-pts">⚡ <span id="qPts">100</span> XP</span>
+            <span class="quiz-timer" id="qTimer">0:30</span>
+          </div>
+          <div class="quiz-q" id="quizQ">Which planet is the largest in our solar system?</div>
+          <div class="quiz-opts" id="quizOpts">
+            <button class="quiz-opt" onclick="answerQ(this,false)"><span class="opt-letter">A</span>Mars</button>
+            <button class="quiz-opt" onclick="answerQ(this,true)"><span class="opt-letter">B</span>Jupiter</button>
+            <button class="quiz-opt" onclick="answerQ(this,false)"><span class="opt-letter">C</span>Saturn</button>
+            <button class="quiz-opt" onclick="answerQ(this,false)"><span class="opt-letter">D</span>Neptune</button>
+          </div>
+          <div style="margin-top:1.2rem;display:flex;gap:10px;justify-content:flex-end">
+            <button class="btn btn-outline" onclick="skipQ()">Skip ⏭️</button>
+            <button class="btn btn-blue" onclick="nextQ()">Next →</button>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-family:'Boogaloo',cursive;font-size:1.3rem;margin-bottom:1rem;display:flex;align-items:center;gap:8px;">🏆 Leaderboard</div>
+        <div class="leaderboard" id="leaderboard">
+          <div class="lb-row"><span class="lb-rank gold">🥇</span><div class="lb-avatar">🦁</div><span class="lb-name">StudyBeast99</span><span class="lb-badge">🔥</span><span class="lb-pts">4,280</span></div>
+          <div class="lb-row"><span class="lb-rank silver">🥈</span><div class="lb-avatar">🐺</div><span class="lb-name">NightOwl22</span><span class="lb-badge">⚡</span><span class="lb-pts">3,910</span></div>
+          <div class="lb-row"><span class="lb-rank bronze">🥉</span><div class="lb-avatar">🦊</div><span class="lb-name">QuizKing</span><span class="lb-badge">🏅</span><span class="lb-pts">3,540</span></div>
+          <div class="lb-row"><span class="lb-rank">4</span><div class="lb-avatar">🐬</div><span class="lb-name">BrainiacX</span><span class="lb-badge">💫</span><span class="lb-pts">2,990</span></div>
+          <div class="lb-row" style="border-color:rgba(0,240,255,0.35);background:rgba(0,240,255,0.04)"><span class="lb-rank" style="color:var(--neon-blue)">5</span><div class="lb-avatar" style="background:linear-gradient(135deg,var(--neon-blue),var(--neon-pink))">😎</div><span class="lb-name" style="color:var(--neon-blue)">You</span><span class="lb-badge">🌟</span><span class="lb-pts" style="color:var(--neon-blue)">1,250</span></div>
+        </div>
+        <div style="margin-top:1.5rem;display:flex;gap:0.6rem;flex-wrap:wrap">
+          <button class="open-page-link purple" onclick="goToPage(3)">🔥 Join Challenge <span class="link-arrow">→</span></button>
+          <button class="open-page-link pink" onclick="goToPage(5)">👥 Group Battle <span class="link-arrow">→</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- end pg-quiz -->
+
+<!-- ═══════════ PAGE 2: BRAIN BREAK ═══════════ -->
+<div class="page-section" data-page="2" id="pg-brainbreak">
+<!-- BRAIN BREAK -->
+<section id="brainbreak">
+  <div class="section-title">🧩 <span class="glow-text-purple">Brain Break</span></div>
+  <p class="section-sub">Recharge your mind with quick games, puzzles, and relaxation activities.</p>
+  <div class="divider"></div>
+
+  <div class="card-grid" style="margin-bottom:2rem">
+    <div class="game-card blue card" onclick="showMemory()">
+      <span class="game-icon">🧩</span>
+      <h3>Memory Match</h3>
+      <p>Flip cards to find matching pairs. Train your memory!</p>
+      <span class="card-tag tag-blue">Play Now</span>
+    </div>
+    <div class="game-card purple card" onclick="showToast('Word Search coming soon!')">
+      <span class="game-icon">🔤</span>
+      <h3>Word Search</h3>
+      <p>Find hidden words before the timer runs out!</p>
+      <span class="card-tag tag-purple">Play Now</span>
+    </div>
+    <div class="game-card pink card" onclick="reactionTest()">
+      <span class="game-icon">⚡</span>
+      <h3>Reaction Test</h3>
+      <p>How fast are your reflexes? Click the flash!</p>
+      <span class="card-tag tag-pink">Play Now</span>
+    </div>
+    <div class="game-card green card" onclick="showToast('Breathing exercise started! 🌬️')">
+      <span class="game-icon">🌬️</span>
+      <h3>Breathing Exercise</h3>
+      <p>4-7-8 breathing to reduce stress instantly.</p>
+      <span class="card-tag tag-green">Relax</span>
+    </div>
+    <div class="game-card card" onclick="showToast('Study playlist loading... 🎵')">
+      <span class="game-icon">🎵</span>
+      <h3>Study Music</h3>
+      <p>Lo-fi beats, classical, and focus playlists.</p>
+      <span class="card-tag tag-yellow">Listen</span>
+    </div>
+    <div class="game-card card" onclick="showToast('Puzzle unlocked! 🔥')">
+      <span class="game-icon">🔢</span>
+      <h3>Math Puzzle</h3>
+      <p>Quick brain-bending math challenges.</p>
+      <span class="card-tag tag-blue">Solve</span>
+    </div>
+  </div>
+
+  <!-- Memory Game -->
+  <div id="memorySection" style="display:none">
+    <div style="font-family:'Boogaloo',cursive;font-size:1.5rem;margin-bottom:0.5rem">🧩 Memory Match</div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem">
+      <span style="color:var(--text-muted);font-size:0.9rem">Pairs found: <strong id="pairsFound">0</strong>/8</span>
+      <button class="btn btn-outline" onclick="initMemory()" style="padding:6px 14px;font-size:0.8rem">🔄 Reset</button>
+    </div>
+    <div class="memory-grid" id="memGrid"></div>
+  </div>
+
+  <div style="margin-top:2rem;display:flex;gap:0.6rem;flex-wrap:wrap">
+    <button class="open-page-link" onclick="goToPage(1)">🎯 Quiz Zone <span class="link-arrow">→</span></button>
+    <button class="open-page-link pink" onclick="goToPage(3)">🔥 Challenge <span class="link-arrow">→</span></button>
+  </div>
+</section>
+</div><!-- end pg-brainbreak -->
+
+<!-- ═══════════ PAGE 3: STUDY CHALLENGE ═══════════ -->
+<div class="page-section" data-page="3" id="pg-challenge">
+<!-- STUDY CHALLENGE -->
+<section id="challenge">
+  <div class="section-title">🔥 <span class="glow-text-pink">Study Challenge</span></div>
+  <p class="section-sub">Build your streak, compete weekly, and unlock epic rewards!</p>
+  <div class="divider"></div>
+
+  <div class="streak-panel">
+    <div class="streak-num">🔥 7</div>
+    <div class="streak-info">
+      <h3>Day Streak! Keep it going!</h3>
+      <p>You've been studying consistently for 7 days. Tomorrow is Day 8!</p>
+      <div class="days-bar">
+        <div class="day-dot done">M</div>
+        <div class="day-dot done">T</div>
+        <div class="day-dot done">W</div>
+        <div class="day-dot done">T</div>
+        <div class="day-dot done">F</div>
+        <div class="day-dot done">S</div>
+        <div class="day-dot today">S</div>
+        <div class="day-dot">M</div>
+        <div class="day-dot">T</div>
+        <div class="day-dot">W</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div style="font-family:'Boogaloo',cursive;font-size:1.3rem;margin-bottom:1rem">📅 Daily Challenge</div>
+      <div class="card purple" style="cursor:default">
+        <span class="card-icon">🧬</span>
+        <h3>Today's Challenge: Cell Biology Sprint</h3>
+        <p>Answer 10 questions about cell structures in under 3 minutes. Earn a rare badge!</p>
+        <div style="margin-top:1rem;display:flex;gap:10px;align-items:center">
+          <button class="btn btn-purple" onclick="showToast('Challenge started! ⚔️')">Start Challenge</button>
+          <span style="color:var(--text-muted);font-size:0.82rem">⏰ Resets in 8h 42m</span>
+        </div>
+      </div>
+
+      <div style="font-family:'Boogaloo',cursive;font-size:1.3rem;margin:1.5rem 0 1rem">🏆 Weekly Competition</div>
+      <div class="card pink" style="cursor:default">
+        <span class="card-icon">🌍</span>
+        <h3>Week 12: World Geography Showdown</h3>
+        <p>Race to the top of the global leaderboard! Top 3 win exclusive profile frames.</p>
+        <div style="margin-top:1rem">
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:5px">
+            <span style="color:var(--text-muted)">Your rank: #47</span>
+            <span style="color:var(--neon-pink)">3 days left</span>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:62%;background:linear-gradient(90deg,var(--neon-pink),var(--neon-purple))"></div></div>
+          <div style="font-size:0.78rem;color:var(--text-muted);margin-top:4px">62% to next rank</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div style="font-family:'Boogaloo',cursive;font-size:1.3rem;margin-bottom:1rem">🎖️ Your Badges</div>
+      <div class="badges-row">
+        <div class="badge-chip earned"><span>🔥</span><span>7-Day Streak</span></div>
+        <div class="badge-chip earned"><span>🧬</span><span>Bio Master</span></div>
+        <div class="badge-chip earned"><span>⚡</span><span>Speed Demon</span></div>
+        <div class="badge-chip earned"><span>🏆</span><span>Top 50</span></div>
+        <div class="badge-chip"><span>🌟</span><span>Quiz Legend</span></div>
+        <div class="badge-chip"><span>💎</span><span>Diamond Rank</span></div>
+        <div class="badge-chip"><span>🌍</span><span>Geo Wizard</span></div>
+        <div class="badge-chip"><span>🚀</span><span>100-Day Streak</span></div>
+      </div>
+      <div style="margin-top:1.5rem;padding:1rem;background:var(--bg-card);border:1px solid var(--border);border-radius:12px">
+        <div style="font-weight:800;margin-bottom:0.8rem;font-size:0.9rem">🏅 Next reward at 5,000 XP</div>
+        <div class="progress-bar-wrap" style="height:10px"><div class="progress-bar" style="width:25%;background:linear-gradient(90deg,var(--neon-yellow),var(--neon-green))"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--text-muted);margin-top:6px"><span>1,250 XP</span><span>5,000 XP</span></div>
+      </div>
+      <div style="margin-top:1.5rem;display:flex;gap:0.6rem;flex-wrap:wrap">
+        <button class="open-page-link" onclick="goToPage(1)">🎯 Back to Quiz <span class="link-arrow">→</span></button>
+        <button class="open-page-link purple" onclick="goToPage(5)">👥 Group Battle <span class="link-arrow">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+</div><!-- end pg-challenge -->
+
+<!-- ═══════════ PAGE 4: MEME CORNER ═══════════ -->
+<div class="page-section" data-page="4" id="pg-memes">
+<!-- MEME CORNER -->
+<section id="memes">
+  <div class="section-title">😂 <span class="glow-text-purple">Meme Learning Corner</span></div>
+  <p class="section-sub">Learn faster with memes. Because textbooks are boring but memes are forever.</p>
+  <div class="divider"></div>
+
+  <div class="meme-grid">
+    <div class="meme-card">
+      <div class="meme-img" data-text="MITOCHONDRIA IS THE POWERHOUSE OF THE CELL">⚡</div>
+      <div class="meme-body">
+        <h3>Cell Biology 101</h3>
+        <p>The one biology fact everyone remembers forever, burned into our brains since 6th grade.</p>
+      </div>
+      <div class="meme-footer">
+        <button class="react-btn" onclick="reactMeme(this,'😂')">😂 <span>4.2k</span></button>
+        <button class="react-btn" onclick="reactMeme(this,'🔥')">🔥 <span>1.8k</span></button>
+        <button class="react-btn" onclick="reactMeme(this,'💯')">💯 <span>892</span></button>
+      </div>
+    </div>
+    <div class="meme-card">
+      <div class="meme-img" data-text="WHEN THE EXAM SAYS 'EXPLAIN EVERYTHING'">📝</div>
+      <div class="meme-body">
+        <h3>Exam Season Realness</h3>
+        <p>Me: explains everything. Brain: forgets everything. Professor: marking it wrong anyway.</p>
+      </div>
+      <div class="meme-footer">
+        <button class="react-btn" onclick="reactMeme(this,'😂')">😂 <span>6.1k</span></button>
+        <button class="react-btn" onclick="reactMeme(this,'💀')">💀 <span>3.4k</span></button>
+        <button class="react-btn" onclick="reactMeme(this,'😭')">😭 <span>2.1k</span></button>
+      </div>
+    </div>
+    <div class="meme-card">
+      <div class="meme-img" data-text="SUPPLY MEETS DEMAND AT THE EQUILIBRIUM PRICE">💹</div>
+      <div class="meme-body">
+        <h3>Economics Simplified</h3>
+        <p>When someone charges $8 for a coffee at campus, that's not supply and demand, that's theft.</p>
+      </div>
+      <div class="meme-footer">
+        <button class="react-btn" onclick="reactMeme(this,'😂')">😂 <span>3.7k</span></button>
+        <button class="react-btn" onclick="reactMeme(this,'🔥')">🔥 <span>1.1k</span></button>
+        <button class="react-btn" onclick="reactMeme(this,'💯')">💯 <span>670</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ELM Feature -->
+  <div class="elm-panel">
+    <h3>🤖 Explain Like a Meme <span class="card-tag tag-purple">AI-Powered</span></h3>
+    <p style="color:var(--text-muted);font-size:0.88rem;margin-bottom:1rem">Pick a hard concept, get a meme-worthy explanation!</p>
+    <div class="elm-topics">
+      <button class="elm-topic" onclick="explainMeme('Quantum Entanglement')">⚛️ Quantum Entanglement</button>
+      <button class="elm-topic" onclick="explainMeme('Photosynthesis')">🌱 Photosynthesis</button>
+      <button class="elm-topic" onclick="explainMeme('Calculus')">📐 Calculus</button>
+      <button class="elm-topic" onclick="explainMeme('Capitalism')">💰 Capitalism</button>
+      <button class="elm-topic" onclick="explainMeme('Black Holes')">🕳️ Black Holes</button>
+      <button class="elm-topic" onclick="explainMeme('DNA Replication')">🧬 DNA Replication</button>
+    </div>
+    <div class="elm-result" id="elmResult">👆 Pick a topic above to get your meme-powered explanation!</div>
+  </div>
+
+  <div style="margin-top:2rem;display:flex;gap:0.6rem;flex-wrap:wrap">
+    <button class="open-page-link" onclick="goToPage(1)">🎯 Take a Quiz <span class="link-arrow">→</span></button>
+    <button class="open-page-link purple" onclick="goToPage(5)">👥 Group Activity <span class="link-arrow">→</span></button>
+  </div>
+</section>
+</div><!-- end pg-memes -->
+
+<!-- ═══════════ PAGE 5: GROUP ACTIVITY ═══════════ -->
+<div class="page-section" data-page="5" id="pg-group">
+<!-- GROUP ACTIVITY -->
+<section id="group">
+  <div class="section-title">👥 <span class="glow-text-blue">Group Activity</span></div>
+  <p class="section-sub">Compete in teams, discuss, collaborate, and grow together!</p>
+  <div class="divider"></div>
+
+  <div style="font-family:'Boogaloo',cursive;font-size:1.3rem;margin-bottom:1rem">⚔️ Team Quiz Battle — Live Now!</div>
+  <div class="team-battle">
+    <div class="team">
+      <div class="team-emoji">🦁</div>
+      <div class="team-name">Team Lions</div>
+      <div class="team-score-num" style="color:var(--neon-blue)">3,420</div>
+    </div>
+    <div class="vs-badge">VS</div>
+    <div class="team">
+      <div class="team-emoji">🐺</div>
+      <div class="team-name">Team Wolves</div>
+      <div class="team-score-num" style="color:var(--neon-pink)">3,180</div>
+    </div>
+  </div>
+  <div style="display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap">
+    <button class="btn btn-blue" onclick="showToast('Joined Team Lions! 🦁')">Join Lions</button>
+    <button class="btn btn-pink" onclick="showToast('Joined Team Wolves! 🐺')">Join Wolves</button>
+    <button class="btn btn-outline" onclick="showToast('Spectating match... 👀')">Spectate</button>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div style="font-family:'Boogaloo',cursive;font-size:1.3rem;margin-bottom:1rem">💬 Discussion Forum</div>
+      <div class="forum-card" onclick="showToast('Opening discussion...')">
+        <div class="forum-avatar">🔬</div>
+        <div>
+          <div class="forum-topic">Best way to memorize the periodic table?</div>
+          <div class="forum-meta">by ScienceNerd42 · 2 hours ago</div>
+        </div>
+        <div class="forum-replies">24<br>replies</div>
+      </div>
+      <div class="forum-card" onclick="showToast('Opening discussion...')">
+        <div class="forum-avatar">💻</div>
+        <div>
+          <div class="forum-topic">Python vs Java for beginners — fight me</div>
+          <div class="forum-meta">by CodeMonkey · 5 hours ago</div>
+        </div>
+        <div class="forum-replies">67<br>replies</div>
+      </div>
+      <div class="forum-card" onclick="showToast('Opening discussion...')">
+        <div class="forum-avatar">📊</div>
+        <div>
+          <div class="forum-topic">Anyone else struggling with statistics?</div>
+          <div class="forum-meta">by MathPhobia · 1 day ago</div>
+        </div>
+        <div class="forum-replies">41<br>replies</div>
+      </div>
+      <button class="btn btn-outline" onclick="showToast('New post form opened!')" style="margin-top:1rem">+ New Discussion</button>
+    </div>
+    <div>
+      <div style="font-family:'Boogaloo',cursive;font-size:1.3rem;margin-bottom:1rem">🛠️ Workshops & Projects</div>
+      <div class="card-grid">
+        <div class="card blue">
+          <span class="card-icon">🤖</span>
+          <h3>AI Study Tools Workshop</h3>
+          <p>Saturday · 3:00 PM · Online</p>
+          <span class="card-tag tag-blue">Register</span>
+        </div>
+        <div class="card purple">
+          <span class="card-icon">🎨</span>
+          <h3>Creative Science Posters</h3>
+          <p>Collaborative · 12 members</p>
+          <span class="card-tag tag-purple">Join</span>
+        </div>
+        <div class="card pink">
+          <span class="card-icon">📊</span>
+          <h3>Data Viz Challenge</h3>
+          <p>Deadline: April 5th</p>
+          <span class="card-tag tag-pink">Submit</span>
+        </div>
+        <div class="card green">
+          <span class="card-icon">🌱</span>
+          <h3>Eco Project Group</h3>
+          <p>8 members · Seeking 2 more</p>
+          <span class="card-tag tag-green">Apply</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:2rem;display:flex;gap:0.6rem;flex-wrap:wrap">
+    <button class="open-page-link pink" onclick="goToPage(6)">📊 Your Dashboard <span class="link-arrow">→</span></button>
+    <button class="open-page-link" onclick="goToPage(1)">🎯 Quiz Zone <span class="link-arrow">→</span></button>
+  </div>
+</section>
+</div><!-- end pg-group -->
+
+<!-- ═══════════ PAGE 6: DASHBOARD ═══════════ -->
+<div class="page-section" data-page="6" id="pg-dashboard">
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="section-title">📊 <span class="glow-text-blue">Your Dashboard</span></div>
+  <p class="section-sub">Track your progress, celebrate wins, and stay motivated!</p>
+  <div class="divider"></div>
+
+  <div class="dashboard-grid">
+    <div class="dash-card">
+      <h3>Total XP Earned</h3>
+      <div class="dash-stat">1,250</div>
+      <div class="dash-stat-sub">+120 XP this week 📈</div>
+    </div>
+    <div class="dash-card">
+      <h3>Quizzes Completed</h3>
+      <div class="dash-stat" style="color:var(--neon-purple)">48</div>
+      <div class="dash-stat-sub">Best: 94% accuracy 🎯</div>
+    </div>
+    <div class="dash-card">
+      <h3>Subject Progress</h3>
+      <div style="margin-top:0.5rem">
+        <div class="mini-progress">
+          <span class="label">Science</span>
+          <div class="mini-bar-wrap"><div class="mini-bar" style="width:78%;background:linear-gradient(90deg,var(--neon-blue),#00b4d8)"></div></div>
+          <span class="mini-val">78%</span>
+        </div>
+        <div class="mini-progress">
+          <span class="label">Business</span>
+          <div class="mini-bar-wrap"><div class="mini-bar" style="width:55%;background:linear-gradient(90deg,var(--neon-purple),#7b2ff7)"></div></div>
+          <span class="mini-val">55%</span>
+        </div>
+        <div class="mini-progress">
+          <span class="label">Technology</span>
+          <div class="mini-bar-wrap"><div class="mini-bar" style="width:91%;background:linear-gradient(90deg,var(--neon-pink),#d4006a)"></div></div>
+          <span class="mini-val">91%</span>
+        </div>
+        <div class="mini-progress">
+          <span class="label">Sports</span>
+          <div class="mini-bar-wrap"><div class="mini-bar" style="width:40%;background:linear-gradient(90deg,var(--neon-green),#00c870)"></div></div>
+          <span class="mini-val">40%</span>
+        </div>
+      </div>
+    </div>
+    <div class="dash-card">
+      <h3>Quote of the Day</h3>
+      <div class="quote-box">
+        The beautiful thing about learning is that no one can take it away from you.
+        <div class="quote-author">— B.B. King</div>
+      </div>
+      <button class="btn btn-outline" onclick="newQuote()" style="margin-top:1rem;width:100%;justify-content:center">🔄 New Quote</button>
+    </div>
+    <div class="dash-card" style="grid-column:1/-1">
+      <h3>Activity This Week</h3>
+      <div style="display:flex;align-items:flex-end;gap:8px;height:80px;margin-top:0.5rem">
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="flex:1;width:100%;background:linear-gradient(to top,var(--neon-blue),rgba(0,240,255,0.3));border-radius:6px 6px 0 0;min-height:20px;height:60%;transition:height 0.5s"></div>
+          <span style="font-size:0.7rem;color:var(--text-muted)">Mon</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="flex:1;width:100%;background:linear-gradient(to top,var(--neon-purple),rgba(191,95,255,0.3));border-radius:6px 6px 0 0;height:45%"></div>
+          <span style="font-size:0.7rem;color:var(--text-muted)">Tue</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="flex:1;width:100%;background:linear-gradient(to top,var(--neon-pink),rgba(255,45,120,0.3));border-radius:6px 6px 0 0;height:80%"></div>
+          <span style="font-size:0.7rem;color:var(--text-muted)">Wed</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="flex:1;width:100%;background:linear-gradient(to top,var(--neon-blue),rgba(0,240,255,0.3));border-radius:6px 6px 0 0;height:55%"></div>
+          <span style="font-size:0.7rem;color:var(--text-muted)">Thu</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="flex:1;width:100%;background:linear-gradient(to top,var(--neon-green),rgba(0,255,136,0.3));border-radius:6px 6px 0 0;height:95%"></div>
+          <span style="font-size:0.7rem;color:var(--text-muted)">Fri</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="flex:1;width:100%;background:linear-gradient(to top,var(--neon-yellow),rgba(255,230,0,0.3));border-radius:6px 6px 0 0;height:70%"></div>
+          <span style="font-size:0.7rem;color:var(--text-muted)">Sat</span>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+          <div style="flex:1;width:100%;background:linear-gradient(to top,var(--neon-purple),rgba(191,95,255,0.3));border-radius:6px 6px 0 0;height:30%;opacity:0.5;border:2px dashed rgba(191,95,255,0.4);border-bottom:none"></div>
+          <span style="font-size:0.7rem;color:var(--neon-purple);font-weight:700">Today</span>
+        </div>
+      </div>
+    </div>
+  <div style="margin-top:2rem;display:flex;gap:0.6rem;flex-wrap:wrap">
+    <button class="open-page-link" onclick="goToPage(0)">🏠 Back to Home <span class="link-arrow">→</span></button>
+    <button class="open-page-link purple" onclick="goToPage(1)">🎯 Quiz Zone <span class="link-arrow">→</span></button>
+  </div>
+</section>
+</div><!-- end pg-dashboard -->
+
+</div><!-- /wrapper -->
+
+<!-- BOTTOM TAB BAR -->
+<nav class="page-tabbar" id="tabBar">
+  <button class="tab-btn active" data-tab="0" onclick="goToPage(0)">
+    <span class="tab-icon">🏠</span><span>Home</span>
+  </button>
+  <button class="tab-btn" data-tab="1" onclick="goToPage(1)">
+    <span class="tab-icon">🎯</span><span>Quiz</span>
+  </button>
+  <button class="tab-btn" data-tab="2" onclick="goToPage(2)">
+    <span class="tab-icon">🧩</span><span>Games</span>
+  </button>
+  <button class="tab-btn" data-tab="3" onclick="goToPage(3)">
+    <span class="tab-icon">🔥</span><span>Challenge</span>
+  </button>
+  <button class="tab-btn" data-tab="4" onclick="goToPage(4)">
+    <span class="tab-icon">😂</span><span>Memes</span>
+  </button>
+  <button class="tab-btn" data-tab="5" onclick="goToPage(5)">
+    <span class="tab-icon">👥</span><span>Group</span>
+  </button>
+  <button class="tab-btn" data-tab="6" onclick="goToPage(6)">
+    <span class="tab-icon">📊</span><span>Stats</span>
+  </button>
+</nav>
+
+<footer>
+  <div style="font-family:'Boogaloo',cursive;font-size:1.4rem;margin-bottom:0.5rem">🧠 Brainrot Hub</div>
+  <p>Made with <span>💜</span> for students who study hard and play harder.</p>
+  <p style="margin-top:0.5rem;font-size:0.78rem">© 2026 Brainrot Hub. All rights reserved. Keep learning. Stay weird.</p>
+</footer>
+
+<script>
+// ══════════════════════════════════════════
+// ── PAGE NAVIGATION SYSTEM ──
+// ══════════════════════════════════════════
+const PAGE_NAMES = ['Home','Quiz Zone','Brain Break','Challenge','Memes','Group','Dashboard'];
+const PAGE_COUNT = 7;
+let currentPage = 0;
+
+function buildDots() {
+  const container = document.getElementById('pnDots');
+  container.innerHTML = '';
+  for (let i = 0; i < PAGE_COUNT; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'pn-dot' + (i === currentPage ? ' active' : '');
+    dot.title = PAGE_NAMES[i];
+    dot.onclick = () => goToPage(i);
+    container.appendChild(dot);
+  }
+}
+
+function goToPage(idx) {
+  if (idx < 0 || idx >= PAGE_COUNT) return;
+  const overlay = document.getElementById('pageTransition');
+  overlay.classList.add('flash');
+  setTimeout(() => overlay.classList.remove('flash'), 180);
+  document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+  currentPage = idx;
+  const pages = document.querySelectorAll('.page-section');
+  if (pages[idx]) pages[idx].classList.add('active');
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.toggle('active', parseInt(b.dataset.tab) === idx);
+  });
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === PAGE_COUNT - 1;
+  document.getElementById('pnCrumb').innerHTML = '<strong>' + PAGE_NAMES[idx] + '</strong>';
+  document.querySelectorAll('.pn-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === idx);
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function changePage(dir) { goToPage(currentPage + dir); }
+buildDots();
+
+// ── PARTICLES ──
+(function(){
+  const canvas = document.getElementById('bgCanvas');
+  const colors = ['#00f0ff','#bf5fff','#ff2d78','#00ff88','#ffe600'];
+  for(let i=0;i<22;i++){
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random()*6+3;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*12+8}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    canvas.appendChild(p);
+  }
+})();
+
+// ── THEME ──
+const themeBtn = document.getElementById('themeBtn');
+themeBtn.onclick = () => {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  themeBtn.textContent = isDark ? '🌞' : '🌙';
+};
+
+// ── NAV ──
+function toggleNav(){
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function scrollTo(id){
+  document.querySelector(id)?.scrollIntoView({behavior:'smooth'});
+}
+
+// ── TOAST ──
+let toastTimer;
+function showToast(msg, icon='🎉'){
+  const t = document.getElementById('toast');
+  t.innerHTML = `${icon} ${msg}`;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 3000);
+}
+
+// ── QUIZ ──
+const questions = {
+  science: [
+    { q:'Which planet is the largest in our solar system?', opts:['Mars','Jupiter','Saturn','Neptune'], ans:1 },
+    { q:'What is the speed of light (approx.)?', opts:['300,000 km/s','150,000 km/s','1,000 km/s','30,000 km/s'], ans:0 },
+    { q:'What is H₂O?', opts:['Hydrogen Peroxide','Salt Water','Water','Hydrogen Gas'], ans:2 },
+    { q:'DNA stands for...?', opts:['Dynamic Nucleic Acid','Deoxyribonucleic Acid','Dual Nitrogen Alloy','Dense Neural Array'], ans:1 },
+    { q:'Which gas do plants absorb from the air?', opts:['Oxygen','Nitrogen','Carbon Dioxide','Hydrogen'], ans:2 },
+  ],
+  business: [
+    { q:'What does ROI stand for?', opts:['Rate of Income','Return on Investment','Risk of Investment','Revenue on Index'], ans:1 },
+    { q:'What is a startup?', opts:['Old company','New company with high growth potential','Government entity','A type of bond'], ans:1 },
+    { q:'GDP stands for?', opts:['Gross Domestic Product','General Development Plan','Global Data Processing','Growth During Period'], ans:0 },
+    { q:'What is inflation?', opts:['Decrease in prices','Increase in money supply causing price rises','Stock market growth','Bank interest rate'], ans:1 },
+    { q:'A bear market means?', opts:['Rising stock prices','Stable market','Declining stock prices','High volatility'], ans:2 },
+  ],
+  tech: [
+    { q:'What does HTML stand for?', opts:['Hyper Text Markup Language','High Tech Modern Language','Hyper Transfer Machine Language','Home Text Markup Language'], ans:0 },
+    { q:'Which company made the iPhone?', opts:['Samsung','Google','Apple','Microsoft'], ans:2 },
+    { q:'What is RAM?', opts:['Read-only Access Memory','Random Access Memory','Remote Application Module','Rapid Array Module'], ans:1 },
+    { q:'What is a byte?', opts:['8 bits','4 bits','16 bits','1 bit'], ans:0 },
+    { q:'GitHub is used for?', opts:['Video editing','Version control & code hosting','Social networking','File storage only'], ans:1 },
+  ],
+  sports: [
+    { q:'How many players in a soccer team (on field)?', opts:['10','12','11','9'], ans:2 },
+    { q:'Where were the 2020 Olympics held?', opts:['Paris','Tokyo','London','Sydney'], ans:1 },
+    { q:'Which sport uses a shuttlecock?', opts:['Tennis','Badminton','Squash','Handball'], ans:1 },
+    { q:'How many holes in golf?', opts:['12','16','18','20'], ans:2 },
+    { q:'Which country won FIFA World Cup 2022?', opts:['Brazil','France','Germany','Argentina'], ans:3 },
+  ],
+  fun: [
+    { q:'How many bones does an adult human have?', opts:['206','186','256','212'], ans:0 },
+    { q:'What color is a polar bear\'s skin?', opts:['White','Pink','Black','Yellow'], ans:2 },
+    { q:'How many sides does a hexagon have?', opts:['5','7','6','8'], ans:2 },
+    { q:'Which ocean is the largest?', opts:['Atlantic','Indian','Arctic','Pacific'], ans:3 },
+    { q:'What year was the internet invented?', opts:['1969','1985','1991','1999'], ans:0 },
+  ]
+};
+
+let currentCat = 'science';
+let currentQ = 0;
+let timerInterval;
+let timeLeft = 30;
+let answered = false;
+
+function selectCat(el, cat) {
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  currentCat = cat;
+  currentQ = 0;
+  loadQuestion();
+}
+
+function loadQuestion() {
+  clearInterval(timerInterval);
+  answered = false;
+  timeLeft = 30;
+  const q = questions[currentCat][currentQ];
+  if (!q) { showToast('🎉 Section complete! +500 XP', '🏆'); currentQ=0; }
+  const qq = questions[currentCat][currentQ];
+  document.getElementById('quizQ').textContent = qq.q;
+  const opts = document.getElementById('quizOpts');
+  const letters = ['A','B','C','D'];
+  opts.innerHTML = qq.opts.map((o,i)=>`
+    <button class="quiz-opt" onclick="answerQ(this,${i===qq.ans})">
+      <span class="opt-letter">${letters[i]}</span>${o}
+    </button>
+  `).join('');
+  document.getElementById('qNum').textContent = currentQ+1;
+  const pct = ((currentQ)/5*100)+'%';
+  document.getElementById('qProgress').style.width = pct;
+  startTimer();
+}
+
+function startTimer(){
+  const el = document.getElementById('qTimer');
+  timerInterval = setInterval(()=>{
+    timeLeft--;
+    const m = Math.floor(timeLeft/60);
+    const s = timeLeft%60;
+    el.textContent = `0:${s.toString().padStart(2,'0')}`;
+    if(timeLeft<=0){ clearInterval(timerInterval); if(!answered) autoSkip(); }
+  },1000);
+}
+
+function autoSkip(){ showToast("⏰ Time's up!", '⏰'); nextQ(); }
+
+function answerQ(el, correct){
+  if(answered) return;
+  answered = true;
+  clearInterval(timerInterval);
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.style.pointerEvents='none');
+  if(correct){
+    el.classList.add('correct');
+    showToast('+100 XP! Correct! 🎯', '⭐');
+  } else {
+    el.classList.add('wrong');
+    // Show correct answer
+    const ans = questions[currentCat][currentQ].ans;
+    document.querySelectorAll('.quiz-opt')[ans]?.classList.add('correct');
+    showToast('Wrong! Better luck next time 😅', '❌');
+  }
+}
+
+function skipQ(){ clearInterval(timerInterval); nextQ(); }
+function nextQ(){ currentQ = (currentQ+1)%5; loadQuestion(); }
+
+loadQuestion();
+
+// ── MEMORY GAME ──
+let memCards, memFlipped=[], memMatched=0, memLocked=false, memEmojis;
+
+function showMemory(){
+  document.getElementById('memorySection').style.display='block';
+  document.getElementById('memorySection').scrollIntoView({behavior:'smooth'});
+  initMemory();
+}
+
+function initMemory(){
+  const emojis=['🐶','🐱','🦊','🐼','🦁','🐯','🦋','🌸'];
+  memEmojis=[...emojis,...emojis].sort(()=>Math.random()-0.5);
+  memFlipped=[];memMatched=0;memLocked=false;
+  document.getElementById('pairsFound').textContent='0';
+  const grid=document.getElementById('memGrid');
+  grid.innerHTML=memEmojis.map((e,i)=>`
+    <div class="mem-card" onclick="flipCard(this,${i})" data-idx="${i}">
+      <div class="front">${e}</div>
+      <div class="back">❓</div>
+    </div>
+  `).join('');
+}
+
+function flipCard(card, idx){
+  if(memLocked||card.classList.contains('flipped')||card.classList.contains('matched')) return;
+  card.classList.add('flipped');
+  memFlipped.push({card, idx});
+  if(memFlipped.length===2){
+    memLocked=true;
+    const [a,b]=memFlipped;
+    if(memEmojis[a.idx]===memEmojis[b.idx]){
+      a.card.classList.add('matched');b.card.classList.add('matched');
+      memFlipped=[];memLocked=false;memMatched++;
+      document.getElementById('pairsFound').textContent=memMatched;
+      if(memMatched===8) showToast('🎉 You matched all pairs! +200 XP', '🏆');
+    } else {
+      setTimeout(()=>{
+        a.card.classList.remove('flipped');b.card.classList.remove('flipped');
+        memFlipped=[];memLocked=false;
+      },800);
+    }
+  }
+}
+
+// ── REACTION TEST ──
+let reacting=false, reactionStart;
+function reactionTest(){
+  if(reacting) return;
+  reacting=true;
+  showToast('Watch for the flash! 👀', '⚡');
+  const delay=Math.random()*3000+1000;
+  setTimeout(()=>{
+    const start=Date.now();
+    showToast('CLICK NOW! 🔴', '🔴');
+    const clickHandler=()=>{
+      const rt=Date.now()-start;
+      showToast(`⚡ Reaction: ${rt}ms! ${rt<250?'🚀 Lightning fast!':rt<400?'😎 Nice!':'😅 Try again!'}`, '⚡');
+      document.removeEventListener('click',clickHandler);
+      reacting=false;
+    };
+    setTimeout(()=>document.addEventListener('click',clickHandler,{once:true}),100);
+  },delay);
+}
+
+// ── MEME REACTIONS ──
+function reactMeme(btn, emoji){
+  const span=btn.querySelector('span');
+  let val=parseInt(span.textContent.replace('k',''))*1000||parseInt(span.textContent)||0;
+  if(span.textContent.includes('k')) val=parseFloat(span.textContent)*1000;
+  val++;
+  span.textContent=val>=1000?(val/1000).toFixed(1)+'k':val;
+  btn.style.transform='scale(1.3)';
+  setTimeout(()=>btn.style.transform='',200);
+  showToast(`Reacted with ${emoji}!`, emoji);
+}
+
+// ── ELM ──
+const memeExplanations={
+  'Quantum Entanglement':'🐱 Imagine two cats, one in Tokyo, one in London. When you look at one cat and it\'s grumpy, you INSTANTLY know the other cat is also grumpy — even without calling it. That\'s quantum entanglement, but for particles. Physics went full "long distance relationship" mode. 💫',
+  'Photosynthesis':'🌿 Plants basically said "I don\'t need to go to the grocery store" and invented a way to eat sunlight. They literally turn air + water + sunshine into food. Meanwhile I can\'t even make instant noodles without checking YouTube. 🌞→🍃',
+  'Calculus':'📐 Imagine you\'re trying to find the speed of a TikTok trend — it changes every second. Calculus is just math\'s way of saying "hold my beer, I\'ll measure change itself." Derivatives = speed of change. Integrals = total area under the chaos. 💀',
+  'Capitalism':'💰 Basically: if you have money, money makes money. If you don\'t have money, you make money for someone who has money. Jeff Bezos is loading and you\'re still buffering. Adam Smith said it\'s fine though. 📈',
+  'Black Holes':'🕳️ Stars are basically holding themselves together by burning. When a big star runs out of fuel, it panics and collapses into itself SO hard that not even light can escape the drama. It\'s basically a star having an existential crisis and taking everything with it. 🌌',
+  'DNA Replication':'🧬 Your DNA is like a recipe book for YOU. Every time a cell divides, it makes a full copy of the recipe book — 3 billion letters — in like 8 hours. And it makes errors less than 1 in a billion. Your body has better proofreading than my essay. 😭'
+};
+
+function explainMeme(topic){
+  const el=document.getElementById('elmResult');
+  el.textContent='🤔 Generating meme explanation...';
+  setTimeout(()=>{
+    el.textContent = memeExplanations[topic]||`🤖 ${topic} explained: It\'s complicated, but basically imagine it as a vibe check for the universe. 😂`;
+    showToast(`"${topic}" explained! 🎓`, '🧠');
+  },800);
+}
+
+// ── QUOTES ──
+const quotes=[
+  {q:"The beautiful thing about learning is that no one can take it away from you.", a:"B.B. King"},
+  {q:"Education is the most powerful weapon which you can use to change the world.", a:"Nelson Mandela"},
+  {q:"Live as if you were to die tomorrow. Learn as if you were to live forever.", a:"Mahatma Gandhi"},
+  {q:"The mind is not a vessel to be filled, but a fire to be kindled.", a:"Plutarch"},
+  {q:"An investment in knowledge pays the best interest.", a:"Benjamin Franklin"},
+  {q:"Success is not final, failure is not fatal: it is the courage to continue that counts.", a:"Winston Churchill"},
+];
+let qIdx=0;
+function newQuote(){
+  qIdx=(qIdx+1)%quotes.length;
+  const box=document.querySelector('.quote-box');
+  const q=quotes[qIdx];
+  box.innerHTML=`${q.q}<div class="quote-author">— ${q.a}</div>`;
+  box.style.animation='none';
+  requestAnimationFrame(()=>{ box.style.animation=''; });
+}
+
+// ── NAV LINKS → page navigation ──
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('navLinks').classList.remove('open');
+    const href = a.getAttribute('href');
+    const map = { '#quiz':1,'#brainbreak':2,'#challenge':3,'#memes':4,'#group':5,'#dashboard':6 };
+    goToPage(map[href] ?? 0);
+  });
+});
+</script>
+</body>
+</html>
